@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import csv
 from pathlib import Path
 
+from PIL import Image as PILImage, ImageDraw, ImageFont
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
@@ -13,17 +15,20 @@ from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import cm as rl_cm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import PageBreak, Paragraph, Preformatted, SimpleDocTemplate, Spacer
+from reportlab.platypus import Image, PageBreak, Paragraph, Preformatted, SimpleDocTemplate, Spacer
 
 
 ROOT = Path(__file__).resolve().parent
 PDF_PATH = ROOT / "姓名TASK1.pdf"
 DOCX_PATH = ROOT / "姓名TASK1.docx"
 SIMSUN = r"C:\Windows\Fonts\simsun.ttc"
+SIMHEI = r"C:\Windows\Fonts\simhei.ttf"
+DATA_PATH = ROOT / "600519.SH_daily_last_year.csv"
+CLOSE_CHART_PNG = ROOT / "600519.SH_close_price_curve.png"
 
 
 TITLE = "TASK1 量化交易基础与 Tushare 股票数据获取"
-META = ["姓名：__________", "日期：2026年7月4日"]
+META = []
 
 SECTIONS = [
     (
@@ -117,6 +122,82 @@ def set_paragraph_format(paragraph, align=WD_ALIGN_PARAGRAPH.JUSTIFY, line=1.5, 
     paragraph.paragraph_format.space_after = Pt(after)
 
 
+def load_close_prices():
+    rows = []
+    if not DATA_PATH.exists():
+        return rows
+    with DATA_PATH.open("r", encoding="utf-8-sig", newline="") as f:
+        reader = csv.DictReader(f)
+        for item in reader:
+            rows.append((item["trade_date"], float(item["close"])))
+    rows.sort(key=lambda x: x[0])
+    return rows
+
+
+def build_close_chart_png():
+    rows = load_close_prices()
+    if not rows:
+        return
+    dates = [x[0] for x in rows]
+    prices = [x[1] for x in rows]
+    width, height = 1180, 650
+    left, right, top, bottom = 92, 42, 78, 82
+    plot_w = width - left - right
+    plot_h = height - top - bottom
+    img = PILImage.new("RGB", (width, height), "white")
+    draw = ImageDraw.Draw(img)
+    title_font = ImageFont.truetype(SIMHEI, 34)
+    font = ImageFont.truetype(SIMSUN, 21)
+    small = ImageFont.truetype(SIMSUN, 18)
+    y_min = min(prices)
+    y_max = max(prices)
+    pad = (y_max - y_min) * 0.08 or 1
+    y_min -= pad
+    y_max += pad
+
+    def x_pos(i: int) -> int:
+        return int(left + plot_w * i / max(1, len(prices) - 1))
+
+    def y_pos(v: float) -> int:
+        return int(top + (y_max - v) / (y_max - y_min) * plot_h)
+
+    draw.text((width / 2, 28), "图1 600519.SH 每日收盘价走势", fill=(20, 20, 20), font=title_font, anchor="mm")
+    for g in range(6):
+        y = top + int(plot_h * g / 5)
+        value = y_max - (y_max - y_min) * g / 5
+        draw.line((left, y, width - right, y), fill=(226, 226, 226), width=1)
+        draw.text((left - 10, y), f"{value:,.2f}", fill=(90, 90, 90), font=small, anchor="rm")
+    draw.rectangle((left, top, width - right, height - bottom), outline=(60, 60, 60), width=2)
+    tick_ids = [round(i * (len(dates) - 1) / 5) for i in range(6)]
+    for i in tick_ids:
+        x = x_pos(i)
+        draw.line((x, height - bottom, x, height - bottom + 6), fill=(70, 70, 70), width=1)
+        draw.text((x, height - bottom + 12), dates[i][5:], fill=(70, 70, 70), font=small, anchor="ma")
+    draw.text((34, top + plot_h / 2), "收盘价", fill=(50, 50, 50), font=font, anchor="mm")
+    points = [(x_pos(i), y_pos(v)) for i, v in enumerate(prices)]
+    draw.line(points, fill=(19, 94, 170), width=4, joint="curve")
+    draw.line((left + 8, height - 34, left + 42, height - 34), fill=(19, 94, 170), width=4)
+    draw.text((left + 50, height - 34), "收盘价", fill=(50, 50, 50), font=small, anchor="lm")
+    img.save(CLOSE_CHART_PNG, quality=96)
+
+
+def close_chart_analysis() -> str:
+    rows = load_close_prices()
+    if not rows:
+        return "图1 展示每日收盘价走势。由于当前目录未找到 CSV 数据文件，图形需在生成数据后重新运行脚本。"
+    first_date, first_price = rows[0]
+    last_date, last_price = rows[-1]
+    min_date, min_price = min(rows, key=lambda x: x[1])
+    max_date, max_price = max(rows, key=lambda x: x[1])
+    change = (last_price / first_price - 1) * 100
+    return (
+        f"图1 展示 600519.SH 在 {first_date} 至 {last_date} 期间的每日收盘价走势。"
+        f"样本期初收盘价为 {first_price:.2f} 元，期末为 {last_price:.2f} 元，区间涨跌幅约为 {change:.2f}%。"
+        f"最高收盘价出现在 {max_date}，为 {max_price:.2f} 元；最低收盘价出现在 {min_date}，为 {min_price:.2f} 元。"
+        "从走势看，价格中前段以震荡为主，后段出现较明显回落，说明仅观察收盘价曲线时应同时结合成交量、基本面和市场环境进行判断。"
+    )
+
+
 def build_docx():
     doc = Document()
     section = doc.sections[0]
@@ -147,6 +228,15 @@ def build_docx():
             p = doc.add_paragraph()
             set_paragraph_format(p)
             set_docx_font(p.add_run(text), 10.5)
+
+    if CLOSE_CHART_PNG.exists():
+        doc.add_picture(str(CLOSE_CHART_PNG), width=Cm(15.5))
+        p = doc.add_paragraph()
+        set_paragraph_format(p, WD_ALIGN_PARAGRAPH.CENTER)
+        set_docx_font(p.add_run("图1 600519.SH 每日收盘价走势"), 10.5)
+        p = doc.add_paragraph()
+        set_paragraph_format(p)
+        set_docx_font(p.add_run(close_chart_analysis()), 10.5)
 
     p = doc.add_paragraph()
     set_paragraph_format(p, WD_ALIGN_PARAGRAPH.LEFT, 1.5, 6, 0)
@@ -220,6 +310,12 @@ def build_pdf():
         for text in paragraphs:
             story.append(Paragraph(text, body))
 
+    if CLOSE_CHART_PNG.exists():
+        story.append(Spacer(1, 8))
+        story.append(Image(str(CLOSE_CHART_PNG), width=15.2 * rl_cm, height=8.4 * rl_cm))
+        story.append(Paragraph("图1 600519.SH 每日收盘价走势", center))
+        story.append(Paragraph(close_chart_analysis(), body))
+
     story.append(PageBreak())
     story.append(Paragraph("附录：Python 程序核心代码", heading))
     story.append(Preformatted(CODE, code_style))
@@ -238,6 +334,7 @@ def build_pdf():
 
 
 def main():
+    build_close_chart_png()
     build_docx()
     build_pdf()
     print(f"created: {DOCX_PATH}")

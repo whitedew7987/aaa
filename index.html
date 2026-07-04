@@ -6,37 +6,29 @@
   <title>BA 工作坊 TASK1-TASK2 图表展示</title>
   <style>
     :root {
-      color-scheme: light;
       --ink: #17202a;
       --muted: #5d6d7e;
       --line: #d8dee6;
       --panel: #ffffff;
-      --soft: #f5f7fa;
+      --soft: #eef2f6;
       --accent: #0b5cab;
-      --accent-2: #b04424;
+      --accent2: #b04424;
       --green: #207245;
+      --purple: #6f42c1;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
       color: var(--ink);
-      background: #eef2f6;
+      background: var(--soft);
       font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif;
-      line-height: 1.6;
+      line-height: 1.62;
     }
 
-    a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
 
     header {
       background: #101820;
@@ -51,9 +43,9 @@
 
     .hero {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
+      grid-template-columns: 1.15fr 0.85fr;
       gap: 32px;
-      padding: 48px 0 36px;
+      padding: 46px 0 36px;
       align-items: end;
     }
 
@@ -61,13 +53,12 @@
       margin: 0 0 14px;
       font-size: 34px;
       line-height: 1.2;
-      font-weight: 700;
       letter-spacing: 0;
     }
 
     .subtitle {
       margin: 0;
-      max-width: 720px;
+      max-width: 760px;
       color: #dbe6ef;
       font-size: 16px;
     }
@@ -86,12 +77,17 @@
       background: rgba(255, 255, 255, 0.06);
     }
 
+    .meta strong {
+      color: #fff;
+      font-size: 15px;
+    }
+
     nav {
-      background: #fff;
-      border-bottom: 1px solid var(--line);
       position: sticky;
       top: 0;
       z-index: 10;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
     }
 
     nav .wrap {
@@ -103,13 +99,8 @@
       font-size: 14px;
     }
 
-    main {
-      padding: 28px 0 52px;
-    }
-
-    section {
-      margin-top: 28px;
-    }
+    main { padding: 28px 0 52px; }
+    section { margin-top: 28px; }
 
     .section-head {
       display: flex;
@@ -117,8 +108,8 @@
       gap: 18px;
       align-items: end;
       margin-bottom: 14px;
-      border-bottom: 2px solid var(--line);
       padding-bottom: 10px;
+      border-bottom: 2px solid var(--line);
     }
 
     h2 {
@@ -129,7 +120,7 @@
 
     .section-note {
       margin: 0;
-      max-width: 620px;
+      max-width: 650px;
       color: var(--muted);
       font-size: 14px;
       text-align: right;
@@ -174,14 +165,12 @@
       padding: 14px;
     }
 
-    figure.wide {
-      grid-column: 1 / -1;
-    }
+    figure.wide { grid-column: 1 / -1; }
 
     figure img {
       display: block;
       width: 100%;
-      max-height: 620px;
+      max-height: 640px;
       object-fit: contain;
       background: #fff;
       border: 1px solid #edf0f3;
@@ -204,29 +193,19 @@
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
-      margin: 0 0 16px;
+      margin-bottom: 16px;
     }
 
     .indicator {
-      border-left: 4px solid var(--accent);
       background: var(--panel);
       padding: 12px 14px;
-      border-top: 1px solid var(--line);
-      border-right: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--accent);
     }
 
-    .indicator:nth-child(2) {
-      border-left-color: var(--accent-2);
-    }
-
-    .indicator:nth-child(3) {
-      border-left-color: var(--green);
-    }
-
-    .indicator:nth-child(4) {
-      border-left-color: #6f42c1;
-    }
+    .indicator:nth-child(2) { border-left-color: var(--accent2); }
+    .indicator:nth-child(3) { border-left-color: var(--green); }
+    .indicator:nth-child(4) { border-left-color: var(--purple); }
 
     .indicator h3 {
       margin: 0 0 4px;
@@ -275,21 +254,15 @@
 
     @media (max-width: 900px) {
       .hero,
-      .chart-grid,
       .summary-grid,
+      .chart-grid,
       .indicator-list,
       .files {
         grid-template-columns: 1fr;
       }
 
-      .section-head {
-        display: block;
-      }
-
-      .section-note {
-        margin-top: 6px;
-        text-align: left;
-      }
+      .section-head { display: block; }
+      .section-note { margin-top: 6px; text-align: left; }
     }
   </style>
 </head>
@@ -298,7 +271,7 @@
     <div class="wrap hero">
       <div>
         <h1>贵州茅台日线数据与技术指标展示</h1>
-        <p class="subtitle">本页面汇总 TASK1 与 TASK2 生成的股价数据图表，覆盖基础行情走势、K 线和成交量分析，以及 RSI、MACD、布林带和 KDJ 等技术指标。</p>
+        <p class="subtitle">本页面汇总 TASK1 与 TASK2 生成的图表和报告，覆盖基础行情走势、K 线、成交量分析，以及 RSI、MACD、布林带和 KDJ 等技术指标。</p>
       </div>
       <div class="meta" aria-label="数据摘要">
         <div>标的<br><strong>600519.SH</strong></div>
@@ -322,12 +295,12 @@
     <section id="overview">
       <div class="section-head">
         <h2>概览</h2>
-        <p class="section-note">图表由本地脚本和 notebook 生成，页面直接引用仓库中的 SVG/PNG 文件，便于 GitHub Pages 或本地浏览器查看。</p>
+        <p class="section-note">页面直接引用仓库中的 PNG、SVG、PDF 和 notebook 文件，推送到 GitHub 后可通过 GitHub Pages 作为静态网页访问。</p>
       </div>
       <div class="summary-grid">
-        <div class="metric"><span>收盘价均值</span><strong>1,411.00</strong></div>
-        <div class="metric"><span>最高收盘价</span><strong>1,555.00</strong></div>
-        <div class="metric"><span>最低收盘价</span><strong>1,168.63</strong></div>
+        <div class="metric"><span>期初收盘价</span><strong>1,422.22</strong></div>
+        <div class="metric"><span>期末收盘价</span><strong>1,194.45</strong></div>
+        <div class="metric"><span>区间涨跌幅</span><strong>-16.02%</strong></div>
         <div class="metric"><span>最新 RSI(14)</span><strong>37.54</strong></div>
       </div>
     </section>
@@ -335,12 +308,12 @@
     <section id="task1">
       <div class="section-head">
         <h2>TASK1 基础行情图表</h2>
-        <p class="section-note">TASK1 侧重数据获取、收盘价走势、K 线和成交量的基础展示。</p>
+        <p class="section-note">TASK1 侧重数据获取、收盘价走势、K 线和成交量的基础展示；新版 PDF 已删去姓名占位，并加入收盘价图和简短分析。</p>
       </div>
       <div class="chart-grid">
         <figure>
-          <img src="TASK1/600519.SH_close_price_curve.svg" alt="600519.SH 每日收盘价曲线">
-          <figcaption><strong>图1 每日收盘价曲线</strong>展示样本期内收盘价随交易日变化的整体趋势，可快速观察价格重心变化和阶段性回撤。</figcaption>
+          <img src="TASK1/600519.SH_close_price_curve.png" alt="600519.SH 每日收盘价走势">
+          <figcaption><strong>图1 每日收盘价走势</strong>样本期内收盘价由 1,422.22 元降至 1,194.45 元，区间涨跌幅约 -16.02%。价格中前段以震荡为主，后段出现较明显回落。</figcaption>
         </figure>
         <figure>
           <img src="TASK1/600519.SH_monthly_volume_chart.svg" alt="600519.SH 月度成交量柱状图">
@@ -356,7 +329,7 @@
     <section id="task2">
       <div class="section-head">
         <h2>TASK2 技术指标图表</h2>
-        <p class="section-note">TASK2 侧重指标计算与解释，覆盖动量、趋势、波动率和随机指标四类视角。</p>
+        <p class="section-note">TASK2 侧重指标计算与解释，覆盖动量、趋势、波动率和随机指标四类视角；新版 PDF 已删去姓名占位。</p>
       </div>
       <div class="indicator-list">
         <div class="indicator">
@@ -408,7 +381,7 @@
       <div class="files">
         <a class="file-link" href="TASK1/姓名TASK1.pdf">
           <strong>TASK1 PDF 报告</strong>
-          <span>量化交易基础与 Tushare 数据获取</span>
+          <span>量化交易基础与 Tushare 数据获取，含收盘价走势分析</span>
         </a>
         <a class="file-link" href="TASK2/姓名TASK2.pdf">
           <strong>TASK2 PDF 报告</strong>

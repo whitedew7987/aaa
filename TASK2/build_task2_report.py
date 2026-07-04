@@ -371,7 +371,7 @@ def build_pdf(rows: list[Row], ind: dict[str, list[float | None]], figs: dict[st
     refs_style = ParagraphStyle("refs", fontName="SimSun", fontSize=10.5, leading=15.75, alignment=TA_LEFT, spaceBefore=0, spaceAfter=0, wordWrap="CJK")
 
     doc = SimpleDocTemplate(str(PDF_PATH), pagesize=A4, leftMargin=2.5 * cm, rightMargin=2.5 * cm, topMargin=2.3 * cm, bottomMargin=2.0 * cm)
-    story = [make_para("TASK2 技术指标诊断分析报告", title), make_para("姓名：__________    股票代码：600519.SH    数据来源：TASK1 已保存日线 CSV", normal), Spacer(1, 0.25 * cm)]
+    story = [make_para("TASK2 技术指标诊断分析报告", title), make_para("股票代码：600519.SH    数据来源：TASK1 已保存日线 CSV", normal), Spacer(1, 0.25 * cm)]
 
     close = [r.close for r in rows]
     returns = [r.pct_chg for r in rows]
