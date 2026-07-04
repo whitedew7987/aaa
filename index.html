@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BA 工作坊 TASK1-TASK2 图表展示</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17202a;
+      --muted: #5d6d7e;
+      --line: #d8dee6;
+      --panel: #ffffff;
+      --soft: #f5f7fa;
+      --accent: #0b5cab;
+      --accent-2: #b04424;
+      --green: #207245;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #eef2f6;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      background: #101820;
+      color: #fff;
+      border-bottom: 6px solid var(--accent);
+    }
+
+    .wrap {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      padding: 48px 0 36px;
+      align-items: end;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: 34px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 0;
+      max-width: 720px;
+      color: #dbe6ef;
+      font-size: 16px;
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      color: #dbe6ef;
+      font-size: 14px;
+    }
+
+    .meta div {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    nav {
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav .wrap {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      padding: 10px 0;
+      white-space: nowrap;
+      font-size: 14px;
+    }
+
+    main {
+      padding: 28px 0 52px;
+    }
+
+    section {
+      margin-top: 28px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: end;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 10px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 23px;
+      line-height: 1.25;
+    }
+
+    .section-note {
+      margin: 0;
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 14px;
+      text-align: right;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .metric {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 14px 16px;
+    }
+
+    .metric span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .metric strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 22px;
+      line-height: 1.25;
+    }
+
+    .chart-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    figure {
+      margin: 0;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 14px;
+    }
+
+    figure.wide {
+      grid-column: 1 / -1;
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      max-height: 620px;
+      object-fit: contain;
+      background: #fff;
+      border: 1px solid #edf0f3;
+    }
+
+    figcaption {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    figcaption strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 2px;
+      font-size: 15px;
+    }
+
+    .indicator-list {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0 0 16px;
+    }
+
+    .indicator {
+      border-left: 4px solid var(--accent);
+      background: var(--panel);
+      padding: 12px 14px;
+      border-top: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .indicator:nth-child(2) {
+      border-left-color: var(--accent-2);
+    }
+
+    .indicator:nth-child(3) {
+      border-left-color: var(--green);
+    }
+
+    .indicator:nth-child(4) {
+      border-left-color: #6f42c1;
+    }
+
+    .indicator h3 {
+      margin: 0 0 4px;
+      font-size: 16px;
+    }
+
+    .indicator p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .files {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .file-link {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-height: 96px;
+      padding: 14px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+    }
+
+    .file-link strong {
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    .file-link span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer {
+      padding: 24px 0;
+      color: var(--muted);
+      background: #fff;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .chart-grid,
+      .summary-grid,
+      .indicator-list,
+      .files {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-note {
+        margin-top: 6px;
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap hero">
+      <div>
+        <h1>贵州茅台日线数据与技术指标展示</h1>
+        <p class="subtitle">本页面汇总 TASK1 与 TASK2 生成的股价数据图表，覆盖基础行情走势、K 线和成交量分析，以及 RSI、MACD、布林带和 KDJ 等技术指标。</p>
+      </div>
+      <div class="meta" aria-label="数据摘要">
+        <div>标的<br><strong>600519.SH</strong></div>
+        <div>样本区间<br><strong>2025-07-04 至 2026-07-03</strong></div>
+        <div>样本数量<br><strong>242 条日线记录</strong></div>
+        <div>数据来源<br><strong>TASK1 CSV</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <nav aria-label="页面导航">
+    <div class="wrap">
+      <a href="#overview">概览</a>
+      <a href="#task1">TASK1 基础行情</a>
+      <a href="#task2">TASK2 技术指标</a>
+      <a href="#files">报告与代码</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section id="overview">
+      <div class="section-head">
+        <h2>概览</h2>
+        <p class="section-note">图表由本地脚本和 notebook 生成，页面直接引用仓库中的 SVG/PNG 文件，便于 GitHub Pages 或本地浏览器查看。</p>
+      </div>
+      <div class="summary-grid">
+        <div class="metric"><span>收盘价均值</span><strong>1,411.00</strong></div>
+        <div class="metric"><span>最高收盘价</span><strong>1,555.00</strong></div>
+        <div class="metric"><span>最低收盘价</span><strong>1,168.63</strong></div>
+        <div class="metric"><span>最新 RSI(14)</span><strong>37.54</strong></div>
+      </div>
+    </section>
+
+    <section id="task1">
+      <div class="section-head">
+        <h2>TASK1 基础行情图表</h2>
+        <p class="section-note">TASK1 侧重数据获取、收盘价走势、K 线和成交量的基础展示。</p>
+      </div>
+      <div class="chart-grid">
+        <figure>
+          <img src="TASK1/600519.SH_close_price_curve.svg" alt="600519.SH 每日收盘价曲线">
+          <figcaption><strong>图1 每日收盘价曲线</strong>展示样本期内收盘价随交易日变化的整体趋势，可快速观察价格重心变化和阶段性回撤。</figcaption>
+        </figure>
+        <figure>
+          <img src="TASK1/600519.SH_monthly_volume_chart.svg" alt="600519.SH 月度成交量柱状图">
+          <figcaption><strong>图2 月度成交量分析</strong>按月份汇总成交量，用于观察交易活跃度是否集中在特定阶段。</figcaption>
+        </figure>
+        <figure class="wide">
+          <img src="TASK1/600519.SH_kline_chart.svg" alt="600519.SH K 线图">
+          <figcaption><strong>图3 K 线图</strong>结合开盘价、最高价、最低价和收盘价，呈现单日价格区间和多空变化。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="task2">
+      <div class="section-head">
+        <h2>TASK2 技术指标图表</h2>
+        <p class="section-note">TASK2 侧重指标计算与解释，覆盖动量、趋势、波动率和随机指标四类视角。</p>
+      </div>
+      <div class="indicator-list">
+        <div class="indicator">
+          <h3>RSI</h3>
+          <p>衡量近期上涨和下跌力量对比，常用 30/70 观察偏超卖和偏超买。</p>
+        </div>
+        <div class="indicator">
+          <h3>MACD</h3>
+          <p>通过快慢 EMA 差值观察趋势方向、动能变化和交叉信号。</p>
+        </div>
+        <div class="indicator">
+          <h3>布林带</h3>
+          <p>用均线和标准差刻画价格相对位置及波动率扩张或收缩。</p>
+        </div>
+        <div class="indicator">
+          <h3>KDJ</h3>
+          <p>比较收盘价在近期高低区间中的位置，J 值对短期转折更敏感。</p>
+        </div>
+      </div>
+      <div class="chart-grid">
+        <figure>
+          <img src="TASK2/figures/fig1_close_volume.png" alt="600519.SH 收盘价走势">
+          <figcaption><strong>图4 收盘价走势</strong>显示样本期后段价格明显回落，是后续指标偏弱读数的重要背景。</figcaption>
+        </figure>
+        <figure>
+          <img src="TASK2/figures/fig2_rsi.png" alt="RSI 指标图">
+          <figcaption><strong>图5 RSI(14)</strong>最新值约 37.54，处于 30 至 70 区间但接近偏弱区域。</figcaption>
+        </figure>
+        <figure>
+          <img src="TASK2/figures/fig3_macd.png" alt="MACD 指标图">
+          <figcaption><strong>图6 MACD(12,26,9)</strong>展示 MACD 线、Signal 线和柱状图，可用于观察动能强弱变化。</figcaption>
+        </figure>
+        <figure>
+          <img src="TASK2/figures/fig4_bollinger.png" alt="布林带图">
+          <figcaption><strong>图7 布林带</strong>显示收盘价、上轨、中轨和下轨，反映价格偏离均线和波动率变化。</figcaption>
+        </figure>
+        <figure class="wide">
+          <img src="TASK2/figures/fig5_kdj.png" alt="KDJ 随机指标图">
+          <figcaption><strong>图8 KDJ(9,3,3)</strong>K、D、J 三条线用于辅助识别短期超买、超卖和可能的拐点。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="files">
+      <div class="section-head">
+        <h2>报告与代码入口</h2>
+        <p class="section-note">以下文件可直接从仓库中打开或下载，用于复核报告和计算过程。</p>
+      </div>
+      <div class="files">
+        <a class="file-link" href="TASK1/姓名TASK1.pdf">
+          <strong>TASK1 PDF 报告</strong>
+          <span>量化交易基础与 Tushare 数据获取</span>
+        </a>
+        <a class="file-link" href="TASK2/姓名TASK2.pdf">
+          <strong>TASK2 PDF 报告</strong>
+          <span>技术指标诊断分析报告</span>
+        </a>
+        <a class="file-link" href="TASK2/technical_indicators_task2.ipynb">
+          <strong>TASK2 Notebook</strong>
+          <span>加载数据、计算指标并绘制图形</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">Generated for BA 工作坊 TASK1-TASK2. 本页面仅作课程作业展示，不构成投资建议。</div>
+  </footer>
+</body>
+</html>

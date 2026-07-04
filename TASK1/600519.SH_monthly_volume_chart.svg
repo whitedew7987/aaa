@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560">
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:"Microsoft YaHei","SimSun",Arial,sans-serif;font-size:14px;fill:#222}.title{font-size:22px;font-weight:700}.axis{stroke:#333;stroke-width:1.2}.grid{stroke:#dedede;stroke-dasharray:4 4}.bar{fill:#4c78a8}.label{font-size:12px}</style>
+<text class="title" x="550.0" y="31" text-anchor="middle">图3 600519.SH 每月成交量变化</text>
+<line class="grid" x1="95" y1="470.00" x2="1065" y2="470.00"/>
+<text x="85" y="475.00" text-anchor="end">0</text>
+<line class="grid" x1="95" y1="387.60" x2="1065" y2="387.60"/>
+<text x="85" y="392.60" text-anchor="end">263267</text>
+<line class="grid" x1="95" y1="305.20" x2="1065" y2="305.20"/>
+<text x="85" y="310.20" text-anchor="end">526534</text>
+<line class="grid" x1="95" y1="222.80" x2="1065" y2="222.80"/>
+<text x="85" y="227.80" text-anchor="end">789801</text>
+<line class="grid" x1="95" y1="140.40" x2="1065" y2="140.40"/>
+<text x="85" y="145.40" text-anchor="end">1053069</text>
+<line class="grid" x1="95" y1="58.00" x2="1065" y2="58.00"/>
+<text x="85" y="63.00" text-anchor="end">1316336</text>
+<line class="axis" x1="95" y1="58" x2="95" y2="470"/>
+<line class="axis" x1="95" y1="470" x2="1065" y2="470"/>
+<rect class="bar" x="110.67" y="254.96" width="43.28" height="215.04"/>
+<text class="label" x="132.31" y="494" text-anchor="middle" transform="rotate(35 132.31 494)">2025-07</text>
+<rect class="bar" x="185.28" y="196.97" width="43.28" height="273.03"/>
+<text class="label" x="206.92" y="494" text-anchor="middle" transform="rotate(35 206.92 494)">2025-08</text>
+<rect class="bar" x="259.90" y="192.26" width="43.28" height="277.74"/>
+<text class="label" x="281.54" y="494" text-anchor="middle" transform="rotate(35 281.54 494)">2025-09</text>
+<rect class="bar" x="334.52" y="266.96" width="43.28" height="203.04"/>
+<text class="label" x="356.15" y="494" text-anchor="middle" transform="rotate(35 356.15 494)">2025-10</text>
+<rect class="bar" x="409.13" y="280.40" width="43.28" height="189.60"/>
+<text class="label" x="430.77" y="494" text-anchor="middle" transform="rotate(35 430.77 494)">2025-11</text>
+<rect class="bar" x="483.75" y="270.14" width="43.28" height="199.86"/>
+<text class="label" x="505.38" y="494" text-anchor="middle" transform="rotate(35 505.38 494)">2025-12</text>
+<rect class="bar" x="558.36" y="102.14" width="43.28" height="367.86"/>
+<text class="label" x="580.00" y="494" text-anchor="middle" transform="rotate(35 580.00 494)">2026-01</text>
+<rect class="bar" x="632.98" y="217.96" width="43.28" height="252.04"/>
+<text class="label" x="654.62" y="494" text-anchor="middle" transform="rotate(35 654.62 494)">2026-02</text>
+<rect class="bar" x="707.59" y="224.70" width="43.28" height="245.30"/>
+<text class="label" x="729.23" y="494" text-anchor="middle" transform="rotate(35 729.23 494)">2026-03</text>
+<rect class="bar" x="782.21" y="233.40" width="43.28" height="236.60"/>
+<text class="label" x="803.85" y="494" text-anchor="middle" transform="rotate(35 803.85 494)">2026-04</text>
+<rect class="bar" x="856.82" y="180.23" width="43.28" height="289.77"/>
+<text class="label" x="878.46" y="494" text-anchor="middle" transform="rotate(35 878.46 494)">2026-05</text>
+<rect class="bar" x="931.44" y="183.08" width="43.28" height="286.92"/>
+<text class="label" x="953.08" y="494" text-anchor="middle" transform="rotate(35 953.08 494)">2026-06</text>
+<rect class="bar" x="1006.05" y="430.06" width="43.28" height="39.94"/>
+<text class="label" x="1027.69" y="494" text-anchor="middle" transform="rotate(35 1027.69 494)">2026-07</text>
+<text x="580.0" y="542" text-anchor="middle">月份</text>
+<text x="25" y="264.0" text-anchor="middle" transform="rotate(-90 25 264.0)">月成交量</text>
+</svg>
