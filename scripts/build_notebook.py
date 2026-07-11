@@ -20,14 +20,14 @@ PARAMETER_GUIDE = """# 可复现行情数据获取 Notebook
 | YAML 参数 | 类型 / 允许值 | 默认或示例 | 说明 |
 |---|---|---|---|
 | `spec_version` | 字符串，当前仅 `1.0` | `1.0` | Spec 版本；未知字段会被拒绝。 |
-| `source.provider` | `tushare_mcp` / `file_replay` | `tushare_mcp` | 数据源适配器。 |
-| `source.connection_ref` | 字符串 | `tushareMcp` | Codex `config.toml` 中的 MCP 名称；不会写入 manifest。 |
+| `source.provider` | `tushare_mcp` / `yahoo_finance` / `file_replay` | `tushare_mcp` | 数据源适配器。 |
+| `source.connection_ref` | 字符串 | `tushareMcp` | 仅 Tushare 使用；Codex `config.toml` 中的 MCP 名称，不会写入 manifest。 |
 | `source.path` | 文件路径 | 回放时必填 | CSV/Parquet 规范化快照路径。 |
 | `source.manifest_path` | 文件路径 | 回放时必填 | 与回放数据对应的 manifest。 |
 | `request.asset_type` | `stock` / `index` / `fund` | `stock` | 资产类型。 |
 | `request.dataset` | 当前仅 `ohlcv` | `ohlcv` | 数据类型。 |
 | `request.symbols` | 非空唯一代码列表 | `600519.SH` | 可请求一个或多个标的。 |
-| `request.frequency` | `1d/1w/1mo/1min/5min/15min/30min/60min` | `1d` | 首版 Tushare 实现股票、指数、基金日线；其他频率会能力预检失败。 |
+| `request.frequency` | `1d/1w/1mo/1min/5min/15min/30min/60min` | `1d` | Tushare 实现股票、指数、基金日线；Yahoo 实现 A 股股票日线。其他组合会能力预检失败。 |
 | `request.start_date` | `YYYY-MM-DD` | `2025-07-04` | 请求起始日，含当日。 |
 | `request.end_date` | `YYYY-MM-DD` | `2026-07-03` | 请求结束日，含当日，不能早于起始日。 |
 | `request.adjustment` | `none` / `qfq` / `hfq` | `none` | 不复权、前复权、后复权；首版仅 A 股股票支持 qfq/hfq。 |
@@ -48,7 +48,8 @@ PARAMETER_GUIDE = """# 可复现行情数据获取 Notebook
 ### 复权口径
 
 - `none`：原始价格。
-- `qfq`：`price × adj_factor ÷ 区间最后交易日 adj_factor`。
+- Tushare `qfq`：`price × adj_factor ÷ 区间最后交易日 adj_factor`。
+- Yahoo `qfq`：`OHLC × (Adjusted Close ÷ raw close)`。
 - `hfq`：`price × adj_factor`。
 - 复权只作用于价格与价格变动字段；成交量和成交额不随复权变化。公式、锚点和单位转换均写入 manifest。
 """
@@ -144,7 +145,7 @@ display(artifact_paths)"""
             "## Next Steps\n\n"
             "- 精确复现：把 `SPEC_PATH` 改为本次生成的 `resolved-spec.yaml`。\n"
             "- 获取供应商修订后的新版本：在作者 spec 中设置 `workflow.refresh: true`。\n"
-            "- 切换接口：把 `source.provider` 改为 `file_replay` 并提供快照与 manifest；其余分析参数不变。"
+            "- 切换接口：选择 `tushare_mcp`、`yahoo_finance` 或 `file_replay`；其余分析参数不变。"
         ),
     ]
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)

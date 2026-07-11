@@ -38,6 +38,17 @@ class ProviderCapabilities:
             },
         )
 
+    @classmethod
+    def yahoo_v1(cls) -> "ProviderCapabilities":
+        return cls(
+            provider_id="yahoo_finance",
+            combinations={
+                (AssetType.STOCK, Dataset.OHLCV, Frequency.DAILY): frozenset(
+                    {Adjustment.NONE, Adjustment.QFQ}
+                )
+            },
+        )
+
     def ensure_supported(self, request: MarketDataRequest) -> None:
         key = (request.asset_type, request.dataset, request.frequency)
         adjustments = self.combinations.get(key)

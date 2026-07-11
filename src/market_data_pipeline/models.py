@@ -42,7 +42,7 @@ class Adjustment(StrEnum):
 
 
 class SourceConfig(StrictModel):
-    provider: Literal["tushare_mcp", "file_replay"]
+    provider: Literal["tushare_mcp", "file_replay", "yahoo_finance"]
     connection_ref: str | None = None
     path: Path | None = None
     manifest_path: Path | None = None

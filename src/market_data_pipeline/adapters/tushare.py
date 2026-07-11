@@ -157,17 +157,22 @@ class TushareMcpAdapter:
             AssetType.FUND: "fund_daily",
         }
         tool = tool_by_asset[request.asset_type]
-        arguments = {
-            "ts_code": ",".join(request.symbols),
+        common_arguments = {
             "start_date": request.start_date.strftime("%Y%m%d"),
             "end_date": request.end_date.strftime("%Y%m%d"),
         }
-        records = self.client.call_tool(tool, arguments)
+        records: list[dict] = []
+        adjustment_records: list[dict] | None = (
+            [] if request.adjustment is not Adjustment.NONE else None
+        )
         tools = [tool]
-        adjustment_records = None
-        if request.adjustment is not Adjustment.NONE:
-            adjustment_records = self.client.call_tool("adj_factor", arguments)
+        if adjustment_records is not None:
             tools.append("adj_factor")
+        for symbol in request.symbols:
+            arguments = {"ts_code": symbol, **common_arguments}
+            records.extend(self.client.call_tool(tool, arguments))
+            if adjustment_records is not None:
+                adjustment_records.extend(self.client.call_tool("adj_factor", arguments))
         return RawBatch(
             records=records,
             adjustment_records=adjustment_records,

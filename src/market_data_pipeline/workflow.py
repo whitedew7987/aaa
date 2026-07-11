@@ -12,6 +12,7 @@ import yaml
 from market_data_pipeline.adapters.base import ProviderAdapter, ProviderCapabilities, RawBatch
 from market_data_pipeline.adapters.replay import FileReplayAdapter
 from market_data_pipeline.adapters.tushare import McpJsonRpcClient, TushareMcpAdapter
+from market_data_pipeline.adapters.yahoo import YahooFinanceAdapter
 from market_data_pipeline.errors import SourceError
 from market_data_pipeline.models import PipelineSpec
 from market_data_pipeline.quality import validate_market_data
@@ -123,6 +124,8 @@ def provider_capabilities(provider: str) -> ProviderCapabilities:
         return ProviderCapabilities.tushare_v1()
     if provider == "file_replay":
         return ProviderCapabilities.replay_v1()
+    if provider == "yahoo_finance":
+        return ProviderCapabilities.yahoo_v1()
     raise SourceError(f"Unknown provider: {provider!r}")
 
 
@@ -166,6 +169,11 @@ def create_adapter(spec: PipelineSpec, project_root: Path) -> ProviderAdapter:
             max_attempts=spec.runtime.max_attempts,
         )
         return TushareMcpAdapter(client=client)
+    if spec.source.provider == "yahoo_finance":
+        return YahooFinanceAdapter(
+            timeout_seconds=spec.runtime.request_timeout_seconds,
+            max_attempts=spec.runtime.max_attempts,
+        )
     assert spec.source.path is not None
     if spec.source.manifest_path is None:
         raise SourceError("manifest_path is required for file_replay")

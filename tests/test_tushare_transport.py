@@ -95,3 +95,17 @@ def test_tushare_fetch_selects_asset_tool_and_adjustment_factors() -> None:
         "server_version": "0.0.1",
         "tools": ["daily", "adj_factor"],
     }
+
+
+def test_multi_symbol_fetch_calls_price_and_factor_tools_per_symbol() -> None:
+    client = FakeClient()
+    multi_request = request(adjustment="qfq").model_copy(
+        update={"symbols": ["600519.SH", "000001.SZ"]}
+    )
+    TushareMcpAdapter(client=client).fetch(multi_request)
+    assert [(name, arguments["ts_code"]) for name, arguments in client.tools] == [
+        ("daily", "600519.SH"),
+        ("adj_factor", "600519.SH"),
+        ("daily", "000001.SZ"),
+        ("adj_factor", "000001.SZ"),
+    ]

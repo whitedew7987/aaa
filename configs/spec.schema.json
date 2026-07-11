@@ -157,7 +157,8 @@
         "provider": {
           "enum": [
             "tushare_mcp",
-            "file_replay"
+            "file_replay",
+            "yahoo_finance"
           ],
           "title": "Provider",
           "type": "string"

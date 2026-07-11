@@ -2,7 +2,7 @@
 
 ## 1. 目标与边界
 
-本规范定义股票、指数和基金行情数据的可复现获取流程。第一版使用 Tushare MCP 作为真实数据源，并使用文件回放适配器证明数据接口可替换。流程固定为能力预检、获取、标准化、质量检查和持久化；阶段实现可注册替换，但顺序不可调整，也不提供 DAG、调度或并行执行。
+本规范定义股票、指数和基金行情数据的可复现获取流程。内置 Tushare MCP、Yahoo Finance 和文件回放适配器。流程固定为能力预检、获取、标准化、质量检查和持久化；阶段实现可注册替换，但顺序不可调整，也不提供 DAG、调度或并行执行。
 
 现有 `TASK1/TASK2` 不属于该基础设施，也不会被流程修改。
 
@@ -30,6 +30,7 @@ Tushare MCP 地址按以下顺序读取：
 ### 3.1 数据源
 
 - `tushare_mcp`：必须提供 `connection_ref`。
+- `yahoo_finance`：无需凭证，支持沪深 A 股日线的 `none/qfq`；沪市 `.SH` 自动映射为 Yahoo `.SS`。
 - `file_replay`：必须提供 `path` 和 `manifest_path`，两者均相对项目根目录解析。
 
 ### 3.2 请求
@@ -61,19 +62,26 @@ Tushare MCP 地址按以下顺序读取：
 | `open/high/low/close/pre_close/change` | float | 人民币价格或指数点位 |
 | `pct_change` | float | 百分比数值，例如 `1.25` 表示 1.25% |
 | `volume` | float | 股/份；Tushare `vol` 从手乘 100 |
-| `turnover` | float | 人民币元；Tushare `amount` 从千元乘 1000 |
+| `turnover` | float | 人民币元；Tushare `amount` 从千元乘 1000；Yahoo Chart 不提供时明确为空 |
 
 `symbol + trade_date` 是唯一键。原始供应商字段不被覆盖，完整保存在 `raw.json`；单位转换规则写入 manifest。
 
 ## 5. 复权
 
-股票日线通过 Tushare `daily` 和 `adj_factor` 合并：
+Tushare 股票日线通过 `daily` 和 `adj_factor` 合并：
 
 - `none`：不变换价格；
 - `qfq`：`price × adj_factor ÷ 区间最后交易日 adj_factor`；
 - `hfq`：`price × adj_factor`。
 
 价格变换应用于 OHLC、前收盘和价格变动；成交量、成交额及百分比变动不变。缺失任一交易日复权因子即失败。指数、基金等未注册复权能力的组合在联网前失败。
+
+Yahoo 股票日线使用 Chart API 的 Adjusted Close：
+
+- `qfq`：`OHLC × (adjclose ÷ raw_close)`；
+- `pre_close/change/pct_change` 从前复权收盘价重新计算；
+- `volume` 为股数，`turnover` 因源端不提供而保持空值，不做估算；
+- Yahoo 不提供本流程所需的后复权锚点，因此能力矩阵拒绝 `hfq`。
 
 ## 6. 快照与 provenance
 
