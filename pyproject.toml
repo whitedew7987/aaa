@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "market-data-pipeline"
+version = "1.0.0"
+description = "Reproducible, provider-neutral market data acquisition workflow"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "pandas>=3.0,<3.1",
+  "pydantic>=2.13,<3",
+  "PyYAML>=6.0,<7",
+  "pyarrow>=25,<26",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

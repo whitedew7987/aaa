@@ -1,0 +1,40 @@
+spec_version: "1.0"
+
+source:
+  provider: tushare_mcp
+  connection_ref: tushareMcp
+
+request:
+  asset_type: stock
+  dataset: ohlcv
+  symbols:
+    - 600519.SH
+  frequency: 1d
+  start_date: "2025-07-04"
+  end_date: "2026-07-03"
+  adjustment: none
+  fields:
+    - open
+    - high
+    - low
+    - close
+    - volume
+    - turnover
+
+workflow:
+  refresh: false
+  snapshot_id: null
+  cache_policy: snapshot_first
+  output_dir: data/runs
+  export_csv: true
+
+quality:
+  require_non_empty: true
+  duplicate_policy: error
+  max_core_null_rate: 0.0
+  date_bounds_policy: error
+
+runtime:
+  timezone: Asia/Shanghai
+  request_timeout_seconds: 60
+  max_attempts: 3
