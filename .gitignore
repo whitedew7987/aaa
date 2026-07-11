@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 TASK2/qa_pdf/
 .local_ssh/
+.worktrees/
