@@ -1,0 +1,47 @@
+spec_version: "1.0"
+
+source:
+  provider: yahoo_finance
+
+request:
+  asset_type: stock
+  dataset: ohlcv
+  symbols:
+    - 600519.SH  # 贵州茅台：白酒，大盘
+    - 601318.SH  # 中国平安：保险，超大盘
+    - 600900.SH  # 长江电力：公用事业，大盘
+    - 601088.SH  # 中国神华：煤炭能源，大盘
+    - 300750.SZ  # 宁德时代：新能源电池，创业板大盘
+    - 688981.SH  # 中芯国际：半导体，科创板大盘
+    - 600276.SH  # 恒瑞医药：医药，大盘
+    - 000333.SZ  # 美的集团：家电，大盘
+    - 002557.SZ  # 洽洽食品：食品，中小盘
+    - 300413.SZ  # 芒果超媒：传媒，创业板中盘
+  frequency: 1d
+  start_date: "2023-07-10"
+  end_date: "2026-07-10"
+  adjustment: qfq
+  fields:
+    - open
+    - high
+    - low
+    - close
+    - volume
+
+workflow:
+  refresh: false
+  snapshot_id: null
+  cache_policy: snapshot_first
+  output_dir: data/ten-stocks-3y
+  export_csv: true
+
+quality:
+  require_non_empty: true
+  duplicate_policy: error
+  max_core_null_rate: 0.0
+  date_bounds_policy: error
+
+runtime:
+  timezone: Asia/Shanghai
+  request_timeout_seconds: 60
+  max_attempts: 3

@@ -1,0 +1,301 @@
+{
+  "$defs": {
+    "Adjustment": {
+      "enum": [
+        "none",
+        "qfq",
+        "hfq"
+      ],
+      "title": "Adjustment",
+      "type": "string"
+    },
+    "AssetType": {
+      "enum": [
+        "stock",
+        "index",
+        "fund"
+      ],
+      "title": "AssetType",
+      "type": "string"
+    },
+    "Dataset": {
+      "enum": [
+        "ohlcv"
+      ],
+      "title": "Dataset",
+      "type": "string"
+    },
+    "Frequency": {
+      "enum": [
+        "1d",
+        "1w",
+        "1mo",
+        "1min",
+        "5min",
+        "15min",
+        "30min",
+        "60min"
+      ],
+      "title": "Frequency",
+      "type": "string"
+    },
+    "MarketDataRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "asset_type": {
+          "$ref": "#/$defs/AssetType"
+        },
+        "dataset": {
+          "$ref": "#/$defs/Dataset",
+          "default": "ohlcv"
+        },
+        "symbols": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Symbols",
+          "type": "array"
+        },
+        "frequency": {
+          "$ref": "#/$defs/Frequency",
+          "default": "1d"
+        },
+        "start_date": {
+          "format": "date",
+          "title": "Start Date",
+          "type": "string"
+        },
+        "end_date": {
+          "format": "date",
+          "title": "End Date",
+          "type": "string"
+        },
+        "adjustment": {
+          "$ref": "#/$defs/Adjustment",
+          "default": "none"
+        },
+        "fields": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Fields",
+          "type": "array"
+        }
+      },
+      "required": [
+        "asset_type",
+        "symbols",
+        "start_date",
+        "end_date",
+        "fields"
+      ],
+      "title": "MarketDataRequest",
+      "type": "object"
+    },
+    "QualityConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "require_non_empty": {
+          "default": true,
+          "title": "Require Non Empty",
+          "type": "boolean"
+        },
+        "duplicate_policy": {
+          "const": "error",
+          "default": "error",
+          "title": "Duplicate Policy",
+          "type": "string"
+        },
+        "max_core_null_rate": {
+          "default": 0.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Max Core Null Rate",
+          "type": "number"
+        },
+        "date_bounds_policy": {
+          "const": "error",
+          "default": "error",
+          "title": "Date Bounds Policy",
+          "type": "string"
+        }
+      },
+      "title": "QualityConfig",
+      "type": "object"
+    },
+    "RuntimeConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "timezone": {
+          "default": "Asia/Shanghai",
+          "title": "Timezone",
+          "type": "string"
+        },
+        "request_timeout_seconds": {
+          "default": 60,
+          "maximum": 600,
+          "minimum": 1,
+          "title": "Request Timeout Seconds",
+          "type": "integer"
+        },
+        "max_attempts": {
+          "default": 3,
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Max Attempts",
+          "type": "integer"
+        }
+      },
+      "title": "RuntimeConfig",
+      "type": "object"
+    },
+    "SourceConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "provider": {
+          "enum": [
+            "tushare_mcp",
+            "file_replay",
+            "yahoo_finance"
+          ],
+          "title": "Provider",
+          "type": "string"
+        },
+        "connection_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Connection Ref"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "format": "path",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Path"
+        },
+        "manifest_path": {
+          "anyOf": [
+            {
+              "format": "path",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Manifest Path"
+        }
+      },
+      "required": [
+        "provider"
+      ],
+      "title": "SourceConfig",
+      "type": "object"
+    },
+    "WorkflowConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "refresh": {
+          "default": false,
+          "title": "Refresh",
+          "type": "boolean"
+        },
+        "snapshot_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Snapshot Id"
+        },
+        "cache_policy": {
+          "const": "snapshot_first",
+          "default": "snapshot_first",
+          "title": "Cache Policy",
+          "type": "string"
+        },
+        "output_dir": {
+          "default": "data/runs",
+          "format": "path",
+          "title": "Output Dir",
+          "type": "string"
+        },
+        "export_csv": {
+          "default": true,
+          "title": "Export Csv",
+          "type": "boolean"
+        }
+      },
+      "title": "WorkflowConfig",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "spec_version": {
+      "const": "1.0",
+      "title": "Spec Version",
+      "type": "string"
+    },
+    "source": {
+      "$ref": "#/$defs/SourceConfig"
+    },
+    "request": {
+      "$ref": "#/$defs/MarketDataRequest"
+    },
+    "workflow": {
+      "$ref": "#/$defs/WorkflowConfig",
+      "default": {
+        "refresh": false,
+        "snapshot_id": null,
+        "cache_policy": "snapshot_first",
+        "output_dir": "data\\runs",
+        "export_csv": true
+      }
+    },
+    "quality": {
+      "$ref": "#/$defs/QualityConfig",
+      "default": {
+        "require_non_empty": true,
+        "duplicate_policy": "error",
+        "max_core_null_rate": 0.0,
+        "date_bounds_policy": "error"
+      }
+    },
+    "runtime": {
+      "$ref": "#/$defs/RuntimeConfig",
+      "default": {
+        "timezone": "Asia/Shanghai",
+        "request_timeout_seconds": 60,
+        "max_attempts": 3
+      }
+    }
+  },
+  "required": [
+    "spec_version",
+    "source",
+    "request"
+  ],
+  "title": "PipelineSpec",
+  "type": "object"
+}
